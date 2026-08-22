@@ -2,9 +2,8 @@ CFD Surrogate Modeling with Fourier Neural Operators
 Chandramouli Reddy
 
 Overview
-This project constructs a physics-informed surrogate model for simulating 2D unsteady fluid flow over
-a cylinder using Fourier Neural Operators (FNOs). It demonstrates how operator learning can ap-
-proximate PDE solutions efficiently for varying physical parameters like inlet velocity and viscosity.
+This project constructs a physics informed surrogate model for simulating 2D unsteady fluid flow over
+a cylinder using Fourier Neural Operators (FNOs). It demonstrates how operator learning can approximate PDE solutions efficiently for varying physical parameters like inlet velocity and viscosity.
 The trained model parameters can be downloaded from Kaggle at: https://www.kaggle.com/models/reddy42/fourier_neural_operator
 
 Project Structure
