@@ -1,5 +1,4 @@
 import numpy as np
-import matplotlib.pyplot as plt
 
 
 def simulation(u, v, p, mask, inlet_velocity, nu, dx, dy, dt, N):
@@ -11,6 +10,10 @@ def simulation(u, v, p, mask, inlet_velocity, nu, dx, dy, dt, N):
     p_list = []
 
     for i in range(N):
+
+        if i%1000 == 0:
+
+            print(f"update {i} : u max = {np.max(u)} | v max = {np.max(v)}")
 
         u_star = u[1:-1, 1:-1] + dt * (
             - u[1:-1, 1:-1] * (u[1:-1, 2:] - u[1:-1, :-2]) / (2 * dx)
@@ -36,7 +39,7 @@ def simulation(u, v, p, mask, inlet_velocity, nu, dx, dy, dt, N):
 
         # Pressure Poisson solve
         p_i = p.copy()
-        for _ in range(20):
+        for _ in range(15):
             p_new = p_i.copy()
             p_new[1:-1, 1:-1] = (
                 (p_i[1:-1, 2:] + p_i[1:-1, :-2]) * dy2 +

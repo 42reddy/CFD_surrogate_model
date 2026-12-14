@@ -30,10 +30,9 @@ X_test_tensor = torch.tensor(X_test, dtype=torch.float32)
 Y_test_tensor = torch.tensor(Y_test, dtype=torch.float32)
 
 
-model = FNO_network(3, 2, 64, 32, 10, 0.3).to(device)
-state_dict = torch.load("combined_fno_model.pth")
+model = FNO_network(3, 2, modes=16, width=32, n_blocks=4).to(device)
+state_dict = torch.load("fno_standard.pth", map_location=torch.device('cpu'))
 model.load_state_dict(state_dict)
-
 with torch.no_grad():
     Y_pred = model(X_test_tensor)
 
@@ -112,6 +111,4 @@ with torch.no_grad():
 print(f"Relative L2 Error:     {rel_l2.item():.6f}")
 print(f"Divergence Error:      {div_err.item():.6f}")
 print(f"Vorticity Error:       {vort_err.item():.6f}")
-
-
 

@@ -1,0 +1,14 @@
+# datasets
+data/
+*.npz
+
+# model weights
+*.pth
+
+# result plots
+*.png
+
+# python, editor and system files
+__pycache__/
+.idea/
+.DS_Store

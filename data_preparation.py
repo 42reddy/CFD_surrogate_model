@@ -1,5 +1,6 @@
 from simulation import simulation
 import numpy as np
+import matplotlib.pyplot as plt
 
 
 num_samples = 50
@@ -8,7 +9,7 @@ Lx, Ly = 2.0, 1.0
 dx, dy = Lx / Nx, Ly / Ny
 
 dt = 0.00005
-T = 0.5
+T = 0.6
 N = int(T / dt)
 
 
@@ -25,15 +26,23 @@ for sample_id in range(num_samples):
     # params
     cx = np.random.uniform(0.4, 0.6)
     cy = np.random.uniform(0.4, 0.6)
-    radius = np.random.uniform(0.05, 0.15)
-    inlet_velocity = np.random.uniform(0.05, 0.2)
-    nu = np.random.uniform(0.05, 0.2)
+    radius = np.random.uniform(0.05, 0.15)  # base size
+    a = radius * np.random.uniform(0.5, 2)  # semi-major axis
+    b = radius * np.random.uniform(0.2, 0.5)  # semi-minor axis
+    theta = np.random.uniform(0, 2 * np.pi)  # random rotation
+
+    inlet_velocity = np.random.uniform(0.005, 0.2)
+    nu = np.random.uniform(0.01, 0.1)
 
     x = np.linspace(0, Lx, Nx)
     y = np.linspace(0, Ly, Ny)
     X, Y = np.meshgrid(x, y, indexing="xy")
-    dist = np.sqrt((X - cx)**2 + (Y - cy)**2)
-    mask = (dist <= radius).astype(np.float32)
+
+    Xr = (X - cx) * np.cos(theta) + (Y - cy) * np.sin(theta)
+    Yr = -(X - cx) * np.sin(theta) + (Y - cy) * np.cos(theta)
+
+    mask = ((Xr / a) ** 2 + (Yr / b) ** 2 <= 1).astype(np.float32)
+
 
     u = np.zeros((Ny, Nx))
     v = np.zeros((Ny, Nx))
@@ -54,7 +63,7 @@ for sample_id in range(num_samples):
     all_p.append(p_out)
 
 
-np.savez_compressed("cylinder_cfd_dataset.npz",
+np.savez_compressed("ellipse_cfd_dataset.npz",
                     masks=np.stack(all_masks),
                     inlet_velocities=np.array(all_vels),
                     nus=np.array(all_nus),

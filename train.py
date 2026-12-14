@@ -32,7 +32,7 @@ train_loader = DataLoader(TensorDataset(train_X, train_Y), batch_size=4, shuffle
 val_loader = DataLoader(TensorDataset(val_X, val_Y), batch_size=4, shuffle=False)
 
 
-model = FNO_network(3, 2, 64, 32, 10, 0.3).to(device)
+model = FNO_network(3, 2, modes=16, width=32, n_blocks=4).to(device)
 
 optimizer = torch.optim.Adam(model.parameters(), lr=3e-4)
 loss_fn = torch.nn.MSELoss()
@@ -73,4 +73,4 @@ for epoch in range(n_epochs):
     print(f"Epoch {epoch + 1}: Train Loss = {train_loss:.4f}, Val Loss = {val_loss:.4f}")
 
 
-torch.save(model.state_dict(), "combined_fno_model.pth")
+torch.save(model.state_dict(), "fno_standard.pth")
