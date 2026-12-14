@@ -6,7 +6,7 @@ from FNO import  FNO_network
 from load_flowbench import test, test_X, test_Y, Y_scale
 
 # runs on the CPU, so it can be used while training occupies the GPU
-model = FNO_network(3, 3, modes=16, width=32, n_blocks=4)
+model = FNO_network(3, 3, modes=16, width=64, n_blocks=4)
 model.load_state_dict(torch.load("fno_flowbench.pth", map_location="cpu"))
 model.eval()
 
@@ -22,8 +22,8 @@ family = np.where(test)[0] // 1000
 names = ["u", "v", "p"]
 N = len(true)
 L = 2.0
-dx = L / 127
-x = np.linspace(0, L, 128)
+dx = L / 255
+x = np.linspace(0, L, 256)
 
 
 # errors in the fluid region only

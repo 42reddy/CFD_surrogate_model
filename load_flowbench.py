@@ -2,7 +2,7 @@ import torch
 import numpy as np
 from torch.utils.data import DataLoader, TensorDataset
 
-path = "data/flowbench/LDC_NS_2D/128x128/"
+path = "data/flowbench/LDC_NS_2D/256x256/"
 
 all_X = []
 all_Y = []

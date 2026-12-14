@@ -6,7 +6,7 @@ from tqdm import tqdm
 device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
 
 
-model = FNO_network(3, 3, modes=16, width=32, n_blocks=4).to(device)
+model = FNO_network(3, 3, modes=16, width=64, n_blocks=4).to(device)
 
 optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
 scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=25, gamma=0.5)
