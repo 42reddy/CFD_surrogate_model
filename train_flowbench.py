@@ -8,11 +8,11 @@ device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.ba
 
 model = FNO_network(3, 3, modes=16, width=64, n_blocks=4).to(device)
 
-optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
-scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=25, gamma=0.5)
-loss_fn = torch.nn.MSELoss()
-
 n_epochs = 100
+
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
+scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=n_epochs)
+loss_fn = torch.nn.MSELoss()
 
 
 for epoch in range(n_epochs):

@@ -5,13 +5,14 @@ import matplotlib.pyplot as plt
 from FNO import  FNO_network
 from load_flowbench import test, test_X, test_Y, Y_scale
 
-# runs on the CPU, so it can be used while training occupies the GPU
-model = FNO_network(3, 3, modes=16, width=64, n_blocks=4)
-model.load_state_dict(torch.load("fno_flowbench.pth", map_location="cpu"))
+device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
+
+model = FNO_network(3, 3, modes=16, width=64, n_blocks=4).to(device)
+model.load_state_dict(torch.load("fno_flowbench.pth", map_location=device))
 model.eval()
 
 with torch.no_grad():
-    pred = torch.cat([model(xb) for xb in test_X.split(16)]).numpy() * Y_scale
+    pred = torch.cat([model(xb.to(device)).cpu() for xb in test_X.split(16)]).numpy() * Y_scale
 true = test_Y.numpy() * Y_scale
 
 mask = test_X[:, 0].numpy() == 1
@@ -128,7 +129,7 @@ plt.savefig("results/flowbench_error_vs_Re.png", dpi=150)
 
 
 # velocity profiles along x = 0.25 and y = 0.25
-j = 16
+j = 32          # x = y = 0.25 on the 256 grid
 fig, axes = plt.subplots(2, 3, figsize=(12, 7), layout="constrained")
 for col, i in enumerate(picks):
     for row, (t, p, xlabel, ylabel) in enumerate([
