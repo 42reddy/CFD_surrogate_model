@@ -6,9 +6,9 @@ from tqdm import tqdm
 device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
 
 
-model = FNO_network(3, 3, modes=16, width=32, n_blocks=4).to(device)
+model = FNO_network(3, 3, modes=16, width=64, n_blocks=4).to(device)
 
-n_epochs = 100
+n_epochs = 50
 
 optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
 scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=n_epochs)
